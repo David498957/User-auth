@@ -21,7 +21,10 @@ try {
         username, password:hashedPassword, email
     })
     await newUser.save()
-    return res.status(200).json({message:"user created",newUser})
+    const userDetailsWithoutPassword = {
+    id:newUser._id, email:newUser.email, username:newUser.username
+}
+    return res.status(200).json({message:"user created",userDetailsWithoutPassword})
 } catch (error) {                    
 
    console.error(`error creating user ,${error}`) 
