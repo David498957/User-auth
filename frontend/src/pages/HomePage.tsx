@@ -1,18 +1,63 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
-
+import { UserCard } from "../components/UserCard";
+const users = [
+  {
+    id: 1,
+    name: "John",
+    age: 25,
+    email: "john@example.com",
+    description:
+      "John is a software engineer with a love for open-source projects and community building.",
+  },
+  {
+    id: 2,
+    name: "Jane",
+    age: 30,
+    email: "jane@example.com",
+    description:
+      "Jane is a software developer with a passion for front-end technologies and user experience design.",
+  },
+  {
+    id: 3,
+    name: "Bob",
+    age: 20,
+    email: "bob@example.com",
+    description:
+      "Bob is a recent college graduate who is passionate about technology and enjoys learning new programming languages.",
+  },
+  {
+    id: 4,
+    name: "Alice",
+    age: 35,
+    email: "alice@example.com",
+    description:
+      "Alice is a software engineer with 10 years of experience in web development.",
+  },
+];
 const HomePage = () => {
   // Placeholder user data (replace with auth context or state)
   const user = useAuthStore((state) => state.user);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-2xl rounded-xl bg-white p-8 shadow-md">
+      <div className="w-full max-w-4xl rounded-xl bg-white p-8 shadow-md">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-gray-900">
             {user ? `Welcome back, ${user.username}!` : "Welcome back user!"}
           </h1>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-6">
+            {users.map((user) => (
+              <UserCard
+                key={user.id}
+                name={user.name}
+                age={user.age}
+                email={user.email}
+                description={user.description}
+              />
+            ))}
+          </div>
           <p className="mt-2 text-gray-600">
             {user
               ? "You are signed in. Manage your profile or explore your account settings below."
