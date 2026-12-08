@@ -39,7 +39,13 @@ try {
     if (users.length === 0) {
         return res.status(404).json({message:"User not found"})
     }
-    return res.status(200).json(users)
+    return res.status(200).json(users.map(user => {
+        return {
+            _id: user._id,
+            username: user.username,
+            email: user.email
+        }
+    }))
 } catch (error) {
     return res.status(500).json({message:"Internal server error"})
 }
@@ -101,6 +107,10 @@ return res.status(204).end()
    return res.status(500).json({message:"internal server error"})
 }
 }
+export const logout = async(req,res) =>{
+    return res.status(200).json({message:"Logout successful"})
+}
+
 // www.medlook.com.ng/userId/2468910 route params
 // const userId = req.params.userId
 // www.medlook.com.ng?userId=2468910 query

@@ -1,5 +1,3 @@
-import React from "react";
-
 export interface UserCardProps {
   name: string;
   age: number;
@@ -7,12 +5,7 @@ export interface UserCardProps {
   description: string;
 }
 
-export const UserCard: React.FC<UserCardProps> = ({
-  name,
-  age,
-  email,
-  description,
-}) => {
+export const UserCard = ({ name, age, email, description }: UserCardProps) => {
   return (
     <div className="max-w-sm rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md">
       {/* Header: Avatar, Name, and Age */}

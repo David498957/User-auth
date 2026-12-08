@@ -2,11 +2,23 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
+import { logoutService } from "../service/authService";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const logout = useAuthStore((state) => state.logout);
   const token = useAuthStore((state) => state.getUserDetails().token);
+  const handleLogout = async () => {
+    try {
+      const res = await logoutService();
+      if (res.message === "Logout successful") {
+        logout();
+        window.location.href = "/";
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <header>
       <nav className="flex  justify-between bg-slate-900/50 px-8 py-5 text-white relative">
@@ -33,14 +45,19 @@ const Navbar = () => {
             )}
 
             {token && (
-              <li className="cursor-pointer hover:text-blue-500">
-                <Link to={"/profile"}>Profile</Link>
-              </li>
+              <>
+                <li className="cursor-pointer hover:text-blue-500">
+                  <Link to={"/profile"}>Profile</Link>
+                </li>
+                <li className="cursor-pointer hover:text-blue-500">
+                  <Link to={"/users"}>All Users</Link>
+                </li>
+              </>
             )}
           </ul>
           <button
             className="  ml-3 cursor-pointer hover:text-red-400 text-red-600"
-            onClick={logout}
+            onClick={handleLogout}
           >
             Logout
           </button>
@@ -76,14 +93,19 @@ const Navbar = () => {
               )}
 
               {token && (
-                <li className="cursor-pointer hover:text-blue-500">
-                  <Link to={"/profile"}>Profile</Link>
-                </li>
+                <>
+                  <li className="cursor-pointer hover:text-blue-500">
+                    <Link to={"/profile"}>Profile</Link>
+                  </li>
+                  <li className="cursor-pointer hover:text-blue-500">
+                    <Link to={"/users"}>All Users</Link>
+                  </li>
+                </>
               )}
             </ul>
             <button
               className=" cursor-pointer hover:text-red-400 text-red-600 mt-2"
-              onClick={logout}
+              onClick={handleLogout}
             >
               Logout
             </button>

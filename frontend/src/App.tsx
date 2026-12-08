@@ -7,6 +7,7 @@ const Home = React.lazy(() => import("./pages/HomePage"));
 const Login = React.lazy(() => import("./pages/Login"));
 const UserProfilePage = React.lazy(() => import("./pages/UserProfilePage"));
 const Register = React.lazy(() => import("./pages/Register"));
+const AllUsers = React.lazy(() => import("./pages/AllUsers"));
 
 const App = () => {
   return (
@@ -20,6 +21,14 @@ const App = () => {
           element={
             <ProtectedRoute>
               <UserProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/users"
+          element={
+            <ProtectedRoute>
+              <AllUsers />
             </ProtectedRoute>
           }
         />
