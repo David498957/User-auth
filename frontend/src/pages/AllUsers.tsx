@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAllUsers, type UserSummary } from "../service/authService";
+import { Link } from "react-router-dom";
 
 const AllUsers = () => {
   const [users, setUsers] = useState<UserSummary[]>([]);
@@ -10,7 +11,7 @@ const AllUsers = () => {
       setIsLoading(true);
       try {
         const allUsers = await getAllUsers();
-
+        console.log("All users fetched successfully:", allUsers);
         setUsers(allUsers);
         setIsLoading(false);
       } catch (requestError) {
@@ -35,9 +36,10 @@ const AllUsers = () => {
             {users.length === 0 ? (
               <p className="mt-8 text-gray-600">No users found.</p>
             ) : (
-              <ul className="mt-8 divide-y divide-gray-200">
+              <div className="mt-8 divide-y divide-gray-200">
                 {users.map((user) => (
-                  <li
+                  <Link
+                    to={`/profile/${user._id}`}
                     key={user._id}
                     className="grid gap-2 py-4 sm:grid-cols-2 sm:gap-6"
                   >
@@ -57,9 +59,9 @@ const AllUsers = () => {
                         {user.email}
                       </p>
                     </div>
-                  </li>
+                  </Link>
                 ))}
-              </ul>
+              </div>
             )}
           </div>
         )}

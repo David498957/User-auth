@@ -29,7 +29,7 @@ const Login = () => {
     const result = await login(formData);
     if (result && result.message === "Login sucessful") {
       loginState(result);
-      navigate("/profile");
+      navigate("/");
     }
     console.log(result);
   };

@@ -78,8 +78,8 @@ try {
 if (!mongoose.isObjectIdOrHexString(userId)) {
 return res.status(400).json({message:"Invalid user id"})
 }
-const userDetails = req.body
-const updatedUser = await User.findByIdAndUpdate(userId, {$set:userDetails}, {returnDocument:"after"})
+const userData = req.body
+const updatedUser = await User.findByIdAndUpdate(userId, {$set:userData}, {returnDocument:"after"})
 if (!updatedUser) {
 return res.status(404).json({message:"User with this id not found"})
 } 
@@ -89,6 +89,27 @@ return res.status(200).json({message:"user updated",updatedUser})
 } 
 }
 
+
+export const getUserById = async(req,res) =>{
+    const userId = req.params.userId
+    try {
+        if (!mongoose.isObjectIdOrHexString(userId)) {
+            return res.status(400).json({message:"Invalid user id"})
+        }
+        const user = await User.findById(userId)
+        if (!user) {
+            return res.status(404).json({message:"User not found"})
+        }
+        const userDetails = {
+            id:user._id,
+            username:user.username,
+            email:user.email
+        }
+        return res.status(200).json({message:"User found", user: userDetails})
+    } catch (error) {
+        return res.status(500).json({message:"Internal server error"})
+    }
+}
 
 // controller for deleting user 
 export const deleteUser = async(req,res) =>{
@@ -101,7 +122,7 @@ const deletedUser = await User.findByIdAndDelete(userId)
 if (!deletedUser) {
 return res.status(404).json({message:"user not found"})
 }
-return res.status(204).end()
+return res.status(200).json({message:"user deleted"})
 } catch (error) {
     console.log(error)
    return res.status(500).json({message:"internal server error"})

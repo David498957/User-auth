@@ -17,7 +17,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route
-          path="/profile"
+          path="/profile/:userId"
           element={
             <ProtectedRoute>
               <UserProfilePage />
