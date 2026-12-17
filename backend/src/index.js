@@ -10,6 +10,7 @@ dotenv.config()
 connectDB()
 app.use(cors())
 app.use(express.json())
+app.get("/",(req,res) =>{res.send("Api working")})
 app.use("/api/user",userRouter)
 app.listen(port,()=>{
     console.log(`Server running on port ${port}`)
