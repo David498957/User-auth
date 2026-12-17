@@ -55,12 +55,14 @@ const Navbar = () => {
               </>
             )}
           </ul>
-          <button
-            className="  ml-3 cursor-pointer hover:text-red-400 text-red-600"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
+          {token && (
+            <button
+              className="  ml-3 cursor-pointer hover:text-red-400 text-red-600"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          )}
         </div>
         {/* mobile control */}
         <div
@@ -103,12 +105,14 @@ const Navbar = () => {
                 </>
               )}
             </ul>
-            <button
-              className=" cursor-pointer hover:text-red-400 text-red-600 mt-2"
-              onClick={handleLogout}
-            >
-              Logout
-            </button>
+            {token && (
+              <button
+                className=" cursor-pointer hover:text-red-400 text-red-600 mt-2"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            )}
           </div>
         )}
       </nav>

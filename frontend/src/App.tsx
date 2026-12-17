@@ -3,6 +3,8 @@ import React from "react";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Navbar from "./components/Navbar";
+
+import { Toaster } from "sonner";
 const Home = React.lazy(() => import("./pages/HomePage"));
 const Login = React.lazy(() => import("./pages/Login"));
 const UserProfilePage = React.lazy(() => import("./pages/UserProfilePage"));
@@ -13,6 +15,7 @@ const App = () => {
   return (
     <div>
       <Navbar />
+      <Toaster richColors position="top-right" />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />

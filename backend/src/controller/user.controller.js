@@ -56,6 +56,9 @@ export const loginUser = async(req,res) =>{
 try {
    const {email, password} =  req.body 
    const existingUser = await User.findOne({email})
+  if (!existingUser) {
+    return res.status(404).json({message:"User with this email not found"})
+  }
    const isMatch = await bcrypt.compare(password,existingUser.password)
    if (!isMatch) {
     return res.status(401).json({message:"Invalid credentials"})

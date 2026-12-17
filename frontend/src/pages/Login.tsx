@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { login } from "../service/authService";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
+import { toast } from "sonner";
 
 interface LoginFormData {
   email: string;
@@ -26,12 +27,18 @@ const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const result = await login(formData);
-    if (result && result.message === "Login sucessful") {
-      loginState(result);
-      navigate("/");
+    try {
+      const result = await login(formData);
+      if (result && result.message === "Login sucessful") {
+        loginState(result);
+        toast.success(result.message);
+        navigate("/");
+      }
+    } catch (error: unknown) {
+      console.log("error", error);
+
+      toast.error("Login Failed");
     }
-    console.log(result);
   };
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
